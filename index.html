@@ -1,0 +1,72 @@
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroBowl Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>RetroBowl Game</h1>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <div id="scoreboard">
+        <p>Player Score: <span id="playerScore">0</span></p>
+        <p>Opponent Score: <span id="opponentScore">0</span></p>
+    </div>
+    <button id="startButton">Start Game</button>
+    <script src="game.js"></script>
+</body>
+</html>
+```
+
+**style.css**
+
+```css
+body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background-color: #222;
+    color: #fff;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#gameCanvas {
+    background-color: green;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #fff;
+}
+
+#scoreboard {
+    margin: 10px;
+    font-size: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+```
+
+**game.js**
+
+```javascript
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let playerScore = 0;
+let opponentScore = 0;
+let ball, player, opponent;
+let gameInterval;
+let isGameRunning = false;
+
+function resetGame() {
+    ball = { x: 300,
+```
